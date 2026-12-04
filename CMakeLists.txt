@@ -39,6 +39,7 @@ if(NOT enum_result EQUAL 0)
 endif()
 
 set(msg_files
+  "msg/KnownPathFailure.msg"
   "msg/KnownTrajectory.msg"
   "srv/PlanKnownPath.srv"
   "msg/CanFrame.msg"
