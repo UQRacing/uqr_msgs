@@ -79,6 +79,10 @@ set(msg_files
   "msg/Safety.msg"
   "msg/SteeringCommand.msg"
   "msg/VAMSoundRequest.msg"
+  "msg/FollowerPreparedPath.msg"
+  "msg/FollowerHandoverState.msg"
+  "msg/FollowerStatus.msg"
+  "msg/FollowerEvent.msg"
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}

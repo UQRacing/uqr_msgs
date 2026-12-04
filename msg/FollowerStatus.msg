@@ -1,0 +1,31 @@
+# C++ -> supervisor, `/path_follower/internal/status`, BEST_EFFORT depth 1, every tick:
+# See path_planner_unknown/docs/cpp_control_split_spec.md, appendix A.
+std_msgs/Header header
+int64 tick_steady_ns
+float64 x
+float64 y
+float64 yaw
+bool pose_ok
+float64 pose_age_sec
+string pose_source
+string prediction_epoch
+float64[16] map_odom
+bool map_odom_valid
+bool using_known_path
+bool stop_vehicle
+bool current_path_present
+bool unknown_path_map_epoch_valid
+uint64 path_generation
+string event_mode
+string last_known_handover_reject_reason
+bool fixed_health_ok
+string fixed_health_state
+bool processing_desired
+uint8 lap_counter
+bool lap_started
+uint8 skidpad_phase
+int32 closest_idx
+float64[2] target_xy
+float64 heading_error
+float64 cross_track_error
+float64[] grip_section_scales
