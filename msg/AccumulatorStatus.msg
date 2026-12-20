@@ -1,6 +1,6 @@
 # Accumulator (HV battery) snapshot, published on /accum.
 # Aggregates the Prohelion BMU broadcast set (base 0x600, 0x6F4-0x6FD),
-# the per-CMU cell broadcasts (0x601-0x612) and the M150 -> BMU Ignition
+# the per-CMU cell broadcasts (0x601-0x61B) and the M150 -> BMU Ignition
 # frame (0x505). Published on each PackVoltageCurrent (0x6FA) arrival
 # (10 Hz). SOC values are IEEE-754 floats on the wire; pack voltage/current
 # are integer mV/mA — both verified against live captures.
@@ -79,8 +79,9 @@ bool status_cmu_extra_cell
 # Ignition frame 0x505 (M150 -> BMU), raw value.
 uint8 ignition
 
-# Per-CMU cell telemetry, index 0 = CMU 1.
-CmuCells[6] cmus
+# Per-CMU cell telemetry, index 0 = CMU 1. 3 segments x 3 CMUs: segment s
+# node n is CMU (s-1)*3+n, at cmus[(s-1)*3+n-1].
+CmuCells[9] cmus
 
 # Consult source freshness before interpreting held snapshot values.
 CanSourceStatus[] sources
