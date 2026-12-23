@@ -2,6 +2,11 @@ cmake_minimum_required(VERSION 3.5)
 
 project(uqr_msgs)
 
+# A plain colcon build passes no build type, which would compile without optimisation.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 # Default to C++14
 if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 14)
